@@ -20,10 +20,12 @@ struct config : public conf::configuration {
     param(out_, "out,o", "output directory");
     param(elevation_data_, "elevation_data,e", "directory with elevation data");
     param(with_platforms_, "with_platforms,p", "extract platform info");
+    param(walking_algo_, "walking_algo,w", "algorithm for processing walking areas");
   }
 
   std::filesystem::path in_, out_, elevation_data_;
   bool with_platforms_{false};
+  std::string walking_algo_{"NONE"}; // NONE or visibility-graph or "other" - RENAME LATER
 };
 
 int main(int ac, char const** av) {
@@ -45,5 +47,18 @@ int main(int ac, char const** av) {
   utl::activate_progress_tracker("osr");
   auto const silencer = utl::global_progress_bars{false};
 
-  extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_);
+  if (c.walking_algo_ == "NONE") {
+    extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_);
+  }
+  else if (c.walking_algo_ == "visibility-graph") {
+    extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_, walkable_areas_hook{}); // should replace with real hook
+  }
+  else if (c.walking_algo_ == "other") {
+    extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_, walkable_areas_hook{}); // should replace with real hook
+  }
+  else {
+    fmt::println("Invalid walking algorithm {}. Choose from NONE, visibility-graph, other",
+      c.walking_algo_);
+    return 1;
+  }
 }
