@@ -9,6 +9,8 @@
 
 #include "osr/extract/extract.h"
 
+#include "osr/extract/visibility_hook.h"
+
 using namespace osr;
 using namespace boost::program_options;
 namespace fs = std::filesystem;
@@ -51,7 +53,7 @@ int main(int ac, char const** av) {
     extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_);
   }
   else if (c.walking_algo_ == "visibility-graph") {
-    extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_, walkable_areas_hook{}); // should replace with real hook
+    extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_, visibility_graph_hook()); // should replace with real hook
   }
   else if (c.walking_algo_ == "other") {
     extract(c.with_platforms_, c.in_, c.out_, c.elevation_data_, walkable_areas_hook{}); // should replace with real hook

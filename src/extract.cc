@@ -713,6 +713,7 @@ void extract(bool const with_platforms,
              fs::path const& out,
              fs::path const& elevation_dir,
              walkable_areas_hook const& on_walkable_areas) {
+  printf("Entered src/extract.cc \n");
   auto ec = std::error_code{};
   fs::remove_all(out, ec);
   if (!fs::is_directory(out)) {
